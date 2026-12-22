@@ -40,24 +40,6 @@ public class ConsoleInput
                     Console.WriteLine("Välj ett av valen ovan");
                     continue;
             }
-
-            /* meny val:
-             =anteckningar=
-             Lägg till
-             Ta bort
-             ändra
-             Visa
-             tillbaka
-
-             =Consert=
-             Lägg till
-             Ta bort
-             ändra
-             Visa
-             tillbaka
-
-             avsluta
-             */
         }
     }
     
