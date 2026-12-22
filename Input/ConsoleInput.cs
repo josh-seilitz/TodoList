@@ -66,10 +66,10 @@ public class ConsoleInput
         Console.Clear();
         int caseInput2;
         string meny2 =
-            "1. Lägg till nya anteckningar \n" +
-            "2. Ta bort anteckningar \n" +
-            "3. Ändra anteckningar \n" +
-            "4. Visa existerande anteckningar \n" +
+            "1. Lägg till en ny uppgift \n" +
+            "2. Ta bort eller ändra en uppgift \n" +
+            "3. bocka av en uppgift \n" +
+            "4. Sortera och filtrera uppgifter \n" +
             "5. tillbaka till huvudmenyn";
         Console.WriteLine(meny2);
         
@@ -109,10 +109,10 @@ public class ConsoleInput
         Console.Clear();
         int caseInput3;
         string meny3 =
-            "1. Lägg till en konsert \n" +
-            "2. Ta bort en konsert \n" +
-            "3. Ändra en konsert \n" +
-            "4. Visa kommande konserter \n" +
+            "1. Lägg till en bokning \n" +
+            "2. Ta bort eller ändra en bokning \n" +
+            "3. Bocka av en bokning \n" +
+            "4. Sök och filtrera bokningar \n" +
             "5. tillbaka till huvudmenyn";
         Console.WriteLine(meny3);
         
