@@ -6,10 +6,10 @@ public class CurDirectory
     {
         DirectoryInfo directory = new DirectoryInfo("t");
         directory = directory.Parent.Parent.Parent.Parent;
-        string curPath = directory.FullName.ToString();
+        string curPath = directory.FullName;
 
         string dbPath = "Database";
-        string combinedPath = Path.Combine(curPath, dbPath).ToString();
+        string combinedPath = Path.Combine(curPath, dbPath);
         Console.WriteLine(combinedPath);
         return combinedPath;
     }

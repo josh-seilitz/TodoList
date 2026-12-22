@@ -8,7 +8,7 @@ class Program
     
     static void Main(string[] args)
     {
-        var noteObj = new Note
+        Note noteObj = new Note
         {
             NotesId = 0,
             LinkedConcertId = 0,

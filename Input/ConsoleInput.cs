@@ -1,3 +1,5 @@
+using TodoList.Utils;
+
 namespace TodoList.Input;
 
 public class ConsoleInput
@@ -43,7 +45,7 @@ public class ConsoleInput
         }
     }
     
-    public static void AnteckningarMeny()
+    private static void AnteckningarMeny()
     {
         Console.Clear();
         int caseInput2;
@@ -86,7 +88,7 @@ public class ConsoleInput
         }
     }
 
-    public static void KonsertMeny()
+    private static void KonsertMeny()
     {
         Console.Clear();
         int caseInput3;

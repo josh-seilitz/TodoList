@@ -7,7 +7,7 @@ public class Database
 {
     public string ConcertFile = "Concert.json";
     public string NoteFile = "Notes.json";
-    private string _dbPath;
+    private readonly string _dbPath;
 
     public Database()
     {
@@ -19,8 +19,7 @@ public class Database
     {
         // skriver till vår databas fil och kan användas från överallt.
         string fullPath = $"{_dbPath}/{fileName}";
-        File.WriteAllText(fullPath, jsonString);
-
+        File.AppendAllText(fullPath, jsonString);
         Console.WriteLine(File.ReadAllText(fullPath));
     }
 
