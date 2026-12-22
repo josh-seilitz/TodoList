@@ -1,23 +1,45 @@
+using System.Text.Json;
+
 namespace TodoList.Utils;
 
 public class Note
 {
     public int NotesId { get; set; }
-    public int LinkedConcertId { get; set; }
-    public required string Title { get; set; }
+    public int? LinkedConcertId { get; set; }
+    public string Title { get; set; }
     public NoteCategory Category { get; set; }
     public string? Notes { get; set; }
     public DateTime Deadline { get; set; }
     public NotePriority Priority { get; set; }
     public bool IsDone { get; set; }
-    
-    
-    
-    public void AddToList()
+/*
+    public Note(
+        int notesId,
+        int linkedConcertId,
+        string title,
+        NoteCategory category,
+        string? notes,
+        DateTime deadline,
+        NotePriority notePriority,
+        bool isDone
+    )
+    {
+        NotesId = notesId;
+        LinkedConcertId = linkedConcertId;
+        Title = title;
+        Category = category;
+        Notes = notes;
+        Deadline = deadline;
+        Priority = notePriority;
+        IsDone = isDone;
+    }
+    */
+    public void AddToList(Note noteObj)
     {
         // adds an item to the to-do list 
-        string fileName = "hi";
+        string fileName = "Notes.json";
         Database.Database database = new Database.Database();
-        database.WriteToFile(fileName);
+        string jsonString = JsonSerializer.Serialize(noteObj);
+        database.WriteToFile(fileName, jsonString);
     }
 }
