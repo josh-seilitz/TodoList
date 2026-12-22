@@ -7,7 +7,6 @@ class Program
     
     static void Main(string[] args)
     {
-        /*
         var noteObj = new Note
         {
             NotesId = 0,
@@ -20,7 +19,7 @@ class Program
             IsDone = true
         };
         noteObj.AddToList(noteObj);
-        */
+
     }
     
 }

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using TodoList.Utils;
 
 namespace TodoList.Database;
 
@@ -6,7 +7,13 @@ public class Database
 {
     public string ConcertFile = "Concert.json";
     public string NoteFile = "Notes.json";
-    private readonly string _dbPath = $"{AppContext.BaseDirectory}/Database";
+    private string _dbPath;
+
+    public Database()
+    {
+        CurDirectory dir = new CurDirectory();
+        _dbPath = dir.GetProjectDirectory();
+    }
     
     public void WriteToFile(string fileName, string jsonString)
     {
