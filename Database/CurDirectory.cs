@@ -1,4 +1,4 @@
-namespace TodoList.Utils;
+namespace TodoList.Database;
 
 public class CurDirectory
 {

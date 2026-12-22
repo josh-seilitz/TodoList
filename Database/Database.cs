@@ -20,21 +20,24 @@ public class Database
         // skriver till vår databas fil och kan användas från överallt.
         string fullPath = $"{_dbPath}/{fileName}";
         File.AppendAllText(fullPath, jsonString);
-        Console.WriteLine(File.ReadAllText(fullPath));
     }
 
     public void EditEntryInFile(string fileName, int id)
     {
-        
+        string fullPath = $"{_dbPath}/{fileName}";
     }
 
-    public void ReadFromFile(string fileName)
+    public string ReadFromFile(string fileName)
     {
         // läser från filen vid behov
+        string fullPath = $"{_dbPath}/{fileName}";
+        string output = File.ReadAllText(fullPath);
+        return output;
     }
 
     public void DeleteEntry(string fileName, int id)
     {
-        
+        string fullPath = $"{_dbPath}/{fileName}";
+
     }
 }

@@ -13,6 +13,9 @@ public class Note
     public DateTime Deadline { get; set; }
     public NotePriority Priority { get; set; }
     public bool IsDone { get; set; }
+    
+    private readonly string _fileName = "Notes.json";
+
 /*
     public Note(
         int notesId,
@@ -35,12 +38,44 @@ public class Note
         IsDone = isDone;
     }
     */
+
+    public Note()
+    {
+        NotesId = GenerateIdNumber();
+    }
+
+    private int GenerateIdNumber()
+    {
+        int id = 0;
+        int oldId = GetPastIdNumber();
+        return id;
+    }
+
+    private int GetPastIdNumber()
+    {
+        int id = 0;
+
+        return id;
+    }
+
     public void AddToList(Note noteObj)
     {
         // adds an item to the to-do list 
-        string fileName = "Notes.json";
         Database.Database database = new Database.Database();
         string jsonString = JsonSerializer.Serialize(noteObj);
-        database.WriteToFile(fileName, jsonString);
+        database.WriteToFile(_fileName, jsonString);
+    }
+
+    public void ReadFromList()
+    {
+        Database.Database database = new Database.Database();
+        string jsonString = database.ReadFromFile(_fileName);
+        Note note = JsonSerializer.Deserialize<Note>(jsonString)!;
+        Console.WriteLine(note.NotesId);
+    }
+
+    public void EditEntry(int id)
+    {
+        
     }
 }
