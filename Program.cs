@@ -1,4 +1,6 @@
-﻿namespace TodoList;
+﻿using TodoList.Utils;
+
+namespace TodoList;
 
 class Program
 {
