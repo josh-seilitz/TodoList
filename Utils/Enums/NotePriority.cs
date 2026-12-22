@@ -1,4 +1,4 @@
-namespace TodoList.Utils;
+namespace TodoList.Utils.Enums;
 
 public enum NotePriority
 {
