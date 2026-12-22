@@ -1,2 +1,2 @@
-# TodoList
-A C# console app to manage a to-do list.
+# Highway to Done - en avancerad to-do lista
+En konsolapp byggd i C# för att hantera en komplex att-göra lista.
