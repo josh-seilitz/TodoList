@@ -13,7 +13,7 @@ public class Note
     public DateTime Deadline { get; set; }
     public NotePriority Priority { get; set; }
     public bool IsDone { get; set; }
-    
+
     private readonly string _fileName = "Notes.json";
 
 /*
@@ -68,6 +68,22 @@ public class Note
 
     public void EditEntry(int id)
     {
+
+    }
+
+    public void AddNote(Note noteObj)
+    {
         
     }
+    
+    public void EditNote(Note noteObj)
+    {
+        
+    }
+
+    public void CheckNote(Note noteObj)
+    {
+        
+    }
+
 }

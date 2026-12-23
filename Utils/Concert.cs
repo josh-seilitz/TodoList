@@ -12,8 +12,18 @@ public class Concert
     public bool Hotel { get; set; }
     public bool TimeOffWork { get; set; }
     
-    public void AddConcert()
+    public void AddConcert(Concert concertObj)
     {
-        // hi guys
+        
+    }
+
+    public void EditConcert(Concert concertObj)
+    {
+        
+    }
+
+    public void CheckConcert(Concert concertObj)
+    {
+        
     }
 }
