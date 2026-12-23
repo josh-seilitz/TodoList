@@ -1,4 +1,5 @@
 using TodoList.Utils;
+using TodoList.Utils.Enums;
 
 namespace TodoList.Input;
 
@@ -69,6 +70,20 @@ public class ConsoleInput
             switch (caseInput2)
             {
                 case 1:
+                    Concert concertObj = new Concert
+                    {
+                        ConcertId = 0,
+                        Date = DateTime.Parse("2027-01-01"),
+                        Comments = "",
+                        Band = "Sabaton",
+                        Adress = "Råsta Strandväg 1",
+                        City = "Stockholm",
+                        Price = 1499,
+                        Hotel = true,
+                        TimeOffWork = true
+                    };
+                    
+                    
                     break;
                 case 2:
                     break;
@@ -112,12 +127,26 @@ public class ConsoleInput
             switch (caseInput3)
             {
                 case 1:
+                    Note noteObj = new Note
+                    {
+                        NotesId = 0,
+                        LinkedConcertId = 0,
+                        Title = "Need a train!",
+                        Category = NoteCategory.BookTrain,
+                        Notes = "",
+                        Deadline = DateTime.Parse("2027-01-01"),
+                        Priority = NotePriority.Highest,
+                        IsDone = true
+                    };
+                    noteObj.AddToList(noteObj);
+                    noteObj.ReadFromList();
                     break;
                 case 2:
                     break;
                 case 3:
                     break;
                 case 4:
+                    
                     break;
                 case 5:
                     Console.Clear();

@@ -6,7 +6,7 @@ public class Concert
     public DateTime Date { get; set; }
     public string? Comments { get; set; }
     public required string Band { get; set; }
-    public required string Location { get; set; }
+    public required string Adress { get; set; }
     public required string City { get; set; }
     public int Price { get; set; }
     public bool Hotel { get; set; }
