@@ -63,15 +63,15 @@ public class Note
         // adds an item to the to-do list 
         List<Note> listOfObj = new List<Note>();
         listOfObj.Add(noteObj);
-        string jsonString = JsonSerializer.Serialize(listOfObj);
         Database.Database database = new Database.Database();
-        database.WriteToFile(_fileName, jsonString);
+        database.WriteToFile(_fileName, listOfObj);
     }
 
-    public void ReadFromList(Note noteObj)
+    public void ReadFromList()
     {
         Database.Database database = new Database.Database();
-        string jsonString = database.ReadFromFile(_fileName);
+        List<Note> noteList = database.ReadFromFile<Note>(_fileName);
+        Console.WriteLine(noteList);
     }
 
     public void EditEntry(int id)
