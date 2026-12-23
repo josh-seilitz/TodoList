@@ -7,11 +7,8 @@ namespace TodoList.Database;
 
 public class Database
 {
-    public string ConcertFile = "Concert.json";
-    public string NoteFile = "Notes.json";
     private readonly string _dbPath;
     private readonly JsonSerializerOptions _jsonSerializerOptions;
-
 
     public Database()
     {
@@ -24,30 +21,18 @@ public class Database
     
     public void WriteToFile<T>(string fileName, List<T> listOfObj)
     {
-        List<T> existingData = ReadFromFile<T>(fileName);
+        List<T> existingData = ReadExistingData<T>(fileName);
         existingData.AddRange(listOfObj);
         string jsonString = JsonSerializer.Serialize(existingData, _jsonSerializerOptions);
         string fullPath = Path.Combine(_dbPath, fileName);;
         File.WriteAllText(fullPath, jsonString);
     }
-    
-    public List<T> ReadFromFile<T>(string fileName)
+
+    public string ReadFromFile(object obj)
     {
-        string fullPath = Path.Combine(_dbPath, fileName);;
-        if (!File.Exists(fullPath))
-        {
-            List<T> earlyList = new List<T>();
-            return earlyList;
-        }
-        if (new FileInfo(fullPath).Length == 0)
-        {
-            File.Delete(fullPath);
-            List<T> earlyList = new List<T>();
-            return earlyList;
-        }
-        string text = File.ReadAllText(fullPath);
-        List<T> list = JsonSerializer.Deserialize<List<T>>(text);
-        return list;
+        // string foundJson = JsonSerializer.Deserialize(JsonDocument);
+        string foundJson = "hi";
+        return foundJson;
     }
 
     public void EditEntryInFile(string fileName, int id)
@@ -61,13 +46,22 @@ public class Database
 
     }
 
-/*
-     public List<T> PrepareListSerialization<T>(string fileName, List<T> listOfObj)
-     {
-         List<T> list; 
-         
-         
-         return list;
-    }
-*/
+    private List<T> ReadExistingData<T>(string fileName)
+   {
+       string fullPath = Path.Combine(_dbPath, fileName);;
+       if (!File.Exists(fullPath))
+       {
+           List<T> earlyList = new List<T>();
+           return earlyList;
+       }
+       if (new FileInfo(fullPath).Length == 0)
+       {
+           File.Delete(fullPath);
+           List<T> earlyList = new List<T>();
+           return earlyList;
+       }
+       string text = File.ReadAllText(fullPath);
+       List<T> list = JsonSerializer.Deserialize<List<T>>(text);
+       return list;
+   }
 }

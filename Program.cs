@@ -19,9 +19,8 @@ class Program
             Priority = NotePriority.Highest,
             IsDone = true
         };
-        noteObj.AddToList(noteObj);
-        noteObj.ReadFromList();
-       
+        noteObj.ReadFromList(noteObj);
+
     }
     
 }

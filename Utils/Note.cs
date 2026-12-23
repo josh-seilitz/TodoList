@@ -46,16 +46,8 @@ public class Note
 
     private int GenerateIdNumber()
     {
-        int id = 0;
-        int oldId = GetPastIdNumber();
-        return id;
-    }
-
-    private int GetPastIdNumber()
-    {
-        int id = 0;
-
-        return id;
+        Database.Database database = new Database.Database();
+        return 0;
     }
 
     public void AddToList(Note noteObj)
@@ -67,11 +59,11 @@ public class Note
         database.WriteToFile(_fileName, listOfObj);
     }
 
-    public void ReadFromList()
+    public void ReadFromList(Note noteObj)
     {
         Database.Database database = new Database.Database();
-        List<Note> noteList = database.ReadFromFile<Note>(_fileName);
-        Console.WriteLine(noteList);
+        //JsonDocument noteList = database.ReadFromFile(noteObj);
+        //Console.WriteLine(noteList);
     }
 
     public void EditEntry(int id)

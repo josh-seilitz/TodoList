@@ -139,7 +139,7 @@ public class ConsoleInput
                         IsDone = true
                     };
                     noteObj.AddToList(noteObj);
-                    noteObj.ReadFromList();
+                    noteObj.ReadFromList(noteObj);
                     break;
                 case 2:
                     break;
