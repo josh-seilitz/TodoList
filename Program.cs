@@ -20,7 +20,6 @@ class Program
             IsDone = true
         };
         noteObj.AddToList(noteObj);
-        noteObj.ReadFromList();
     }
     
 }

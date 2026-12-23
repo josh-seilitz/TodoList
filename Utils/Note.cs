@@ -7,7 +7,7 @@ public class Note
 {
     public int NotesId { get; set; }
     public int? LinkedConcertId { get; set; }
-    public required string Title { get; set; }
+    public string Title { get; set; }
     public NoteCategory Category { get; set; }
     public string? Notes { get; set; }
     public DateTime Deadline { get; set; }
@@ -61,17 +61,17 @@ public class Note
     public void AddToList(Note noteObj)
     {
         // adds an item to the to-do list 
+        List<Note> listOfObj = new List<Note>();
+        listOfObj.Add(noteObj);
+        string jsonString = JsonSerializer.Serialize(listOfObj);
         Database.Database database = new Database.Database();
-        string jsonString = JsonSerializer.Serialize(noteObj);
         database.WriteToFile(_fileName, jsonString);
     }
 
-    public void ReadFromList()
+    public void ReadFromList(Note noteObj)
     {
         Database.Database database = new Database.Database();
         string jsonString = database.ReadFromFile(_fileName);
-        Note note = JsonSerializer.Deserialize<Note>(jsonString)!;
-        Console.WriteLine(note.NotesId);
     }
 
     public void EditEntry(int id)

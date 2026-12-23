@@ -16,8 +16,7 @@ public class Database
     }
     
     public void WriteToFile(string fileName, string jsonString)
-    {
-        // skriver till vår databas fil och kan användas från överallt.
+    { // vi ger noteObj och concertObj default värden av "null" för att markera dem som frivilliga
         string fullPath = $"{_dbPath}/{fileName}";
         File.AppendAllText(fullPath, jsonString);
     }
@@ -40,4 +39,12 @@ public class Database
         string fullPath = $"{_dbPath}/{fileName}";
 
     }
+
+    /* // WIP
+     public static List<T> PrepareListSerialization<T>(ReadOnlySpan<byte> utf8Json)
+    {
+        List<T> list;
+        
+    }
+    */
 }
