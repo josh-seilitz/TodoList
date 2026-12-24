@@ -42,6 +42,7 @@ public class Note
     public Note(int notesId)
     {
         NotesId = notesId;
+        Title = "Temporary";
     }
 
     private int GenerateIdNumber()
