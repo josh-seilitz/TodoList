@@ -58,7 +58,7 @@ public class ConsoleInput
             "5. tillbaka till huvudmenyn";
         Console.WriteLine(meny2);
         
-        Note noteObj = new Note
+        Note noteObj = new Note(0)
         {
             NotesId = 0,
             LinkedConcertId = 0,
@@ -121,7 +121,7 @@ public class ConsoleInput
                     break;
                 case 4:
                     Console.Clear();
-                    foreach (Note note in NoteList)
+                    // foreach (Note note in NoteList)
                     {
                         Console.WriteLine("...");
                     }
@@ -204,7 +204,7 @@ public class ConsoleInput
                     Console.Clear();
                     Console.WriteLine("Vad är priset för denna bokning?");
 
-                    if (!int.TryParse(Console.ReadLine(), out pris))
+                    if (!int.TryParse(Console.ReadLine(), out int pris))
                     {
                         Console.WriteLine("Skriv priset med siffror t.ex 200");
                     }
@@ -218,19 +218,8 @@ public class ConsoleInput
                     Console.WriteLine("Har du tagit ledigt från jobbet? \n" +
                                       "Skriv Ja eller Nej");
                     Console.ReadLine();
-                    
+
                     concertObj.AddConcert(concertObj);
-                        NotesId = 0,
-                        LinkedConcertId = 0,
-                        Title = "Need a train!",
-                        Category = NoteCategory.BookTrain,
-                        Notes = "",
-                        Deadline = DateTime.Parse("2027-01-01"),
-                        Priority = NotePriority.Highest,
-                        IsDone = true
-                    };
-                    noteObj.AddToList(noteObj);
-                    noteObj.ReadFromList(noteObj);
                     break;
                 case 2:
                     concertObj.EditConcert(concertObj);
@@ -239,7 +228,7 @@ public class ConsoleInput
                     concertObj.CheckConcert(concertObj);
                     break;
                 case 4:
-                    foreach (Concert concert in ConcertList)
+                    // foreach (Concert concert in ConcertList)
                     {
                         Console.WriteLine("...");
                     }

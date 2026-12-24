@@ -1,7 +1,5 @@
-using System.CodeDom.Compiler;
 using System.Text.Json;
-using System.Text.Json.Serialization;
-using TodoList.Utils;
+using System.Text.Json.Serialization.Metadata;
 
 namespace TodoList.Database;
 
@@ -14,25 +12,19 @@ public class Database
     {
         CurDirectory dir = new CurDirectory();
         _dbPath = dir.GetProjectDirectory();
-        JsonSerializerOptions jsonOptions = new JsonSerializerOptions();
-        jsonOptions.WriteIndented = true;
+        JsonSerializerOptions jsonOptions = new JsonSerializerOptions(){WriteIndented = true};
         _jsonSerializerOptions = jsonOptions;
     }
     
     public void WriteToFile<T>(string fileName, List<T> listOfObj)
-    {
-        List<T> existingData = ReadExistingData<T>(fileName);
+    { // WriteToFile<>() tar den existerande datan, gör om det till en lista, lägger till den nya datan, sen skriver den
+      // nya datan till JSON filen.
+      // Det finns säkert bättre sätt att göra det här xD
+        List<T> existingData = ReadFromFile<T>(fileName);
         existingData.AddRange(listOfObj);
         string jsonString = JsonSerializer.Serialize(existingData, _jsonSerializerOptions);
-        string fullPath = Path.Combine(_dbPath, fileName);;
+        string fullPath = Path.Combine(_dbPath, fileName);
         File.WriteAllText(fullPath, jsonString);
-    }
-
-    public string ReadFromFile(object obj)
-    {
-        // string foundJson = JsonSerializer.Deserialize(JsonDocument);
-        string foundJson = "hi";
-        return foundJson;
     }
 
     public void EditEntryInFile(string fileName, int id)
@@ -46,9 +38,9 @@ public class Database
 
     }
 
-    private List<T> ReadExistingData<T>(string fileName)
-   {
-       string fullPath = Path.Combine(_dbPath, fileName);;
+    public List<T> ReadFromFile<T>(string fileName)
+   { // Denna metod läser den existerande datan, gör om det till en lista, och ger den till WriteToFile<>()
+       string fullPath = Path.Combine(_dbPath, fileName);
        if (!File.Exists(fullPath))
        {
            List<T> earlyList = new List<T>();
@@ -61,7 +53,6 @@ public class Database
            return earlyList;
        }
        string text = File.ReadAllText(fullPath);
-       List<T> list = JsonSerializer.Deserialize<List<T>>(text);
-       return list;
+       return JsonSerializer.Deserialize<List<T>>(text);
    }
 }

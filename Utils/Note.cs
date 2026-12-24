@@ -39,15 +39,18 @@ public class Note
     }
     */
 
-    public Note()
+    public Note(int notesId)
     {
-        NotesId = GenerateIdNumber();
+        NotesId = notesId;
     }
 
     private int GenerateIdNumber()
     {
         Database.Database database = new Database.Database();
-        return 0;
+        List<Note> jsonObj = database.ReadFromFile<Note>(_fileName);
+        int id = jsonObj.Max(i => i.NotesId);
+        id += 1;
+        return id;
     }
 
     public void AddToList(Note noteObj)
@@ -62,6 +65,11 @@ public class Note
     public void ReadFromList(Note noteObj)
     {
         Database.Database database = new Database.Database();
+        List<Note> jsonObj = database.ReadFromFile<Note>(_fileName);
+        int id = jsonObj.Max(i => i.NotesId);
+        Console.WriteLine(id);
+        id += 1;
+        Console.WriteLine(id);
         //JsonDocument noteList = database.ReadFromFile(noteObj);
         //Console.WriteLine(noteList);
     }

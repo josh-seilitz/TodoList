@@ -10,7 +10,6 @@ public class CurDirectory
 
         string dbPath = "Database";
         string combinedPath = Path.Combine(curPath, dbPath);
-        Console.WriteLine(combinedPath);
         return combinedPath;
     }
 }

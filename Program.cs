@@ -8,9 +8,8 @@ class Program
     
     static void Main(string[] args)
     {
-        Note noteObj = new Note
+        Note noteObj = new Note(1)
         {
-            NotesId = 0,
             LinkedConcertId = 0,
             Title = "Need a train!",
             Category = NoteCategory.BookTrain,
@@ -19,6 +18,7 @@ class Program
             Priority = NotePriority.Highest,
             IsDone = true
         };
+        noteObj.AddToList(noteObj);
         noteObj.ReadFromList(noteObj);
 
     }
