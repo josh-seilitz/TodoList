@@ -5,7 +5,7 @@ namespace TodoList.Input;
 
 public class ConsoleInput
 {
-    public static void HuvudMeny()
+    public void HuvudMeny()
     {
         int caseInput;
         Console.WriteLine("Välkommen till Highway to done!");
@@ -53,12 +53,12 @@ public class ConsoleInput
         string meny2 =
             "1. Lägg till en ny uppgift \n" +
             "2. Ta bort eller ändra en uppgift \n" +
-            "3. bocka av en uppgift \n" +
-            "4. Sortera och filtrera uppgifter \n" +
+            "3. bocka av en uppgift som klar \n" +
+            "4. Sortera och filtrera \n" +
             "5. tillbaka till huvudmenyn";
         Console.WriteLine(meny2);
         
-        Note noteObj = new Note(0)
+        Note noteObj = new Note
         {
             NotesId = 0,
             LinkedConcertId = 0,
@@ -121,7 +121,7 @@ public class ConsoleInput
                     break;
                 case 4:
                     Console.Clear();
-                    // foreach (Note note in NoteList)
+                    foreach (Note note in NoteList)
                     {
                         Console.WriteLine("...");
                     }
@@ -204,7 +204,7 @@ public class ConsoleInput
                     Console.Clear();
                     Console.WriteLine("Vad är priset för denna bokning?");
 
-                    if (!int.TryParse(Console.ReadLine(), out int pris))
+                    if (!int.TryParse(Console.ReadLine(), out pris))
                     {
                         Console.WriteLine("Skriv priset med siffror t.ex 200");
                     }
@@ -218,7 +218,7 @@ public class ConsoleInput
                     Console.WriteLine("Har du tagit ledigt från jobbet? \n" +
                                       "Skriv Ja eller Nej");
                     Console.ReadLine();
-
+                    
                     concertObj.AddConcert(concertObj);
                     break;
                 case 2:
@@ -228,7 +228,7 @@ public class ConsoleInput
                     concertObj.CheckConcert(concertObj);
                     break;
                 case 4:
-                    // foreach (Concert concert in ConcertList)
+                    foreach (Concert concert in ConcertList)
                     {
                         Console.WriteLine("...");
                     }
